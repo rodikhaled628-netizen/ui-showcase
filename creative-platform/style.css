@@ -1,0 +1,102 @@
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    /* هنا نضع الصورة كخلفية للصفحة بالكامل */
+    /* استبدلت الرابط بصورة قريبة جداً من التصميم (بنفسجي ووردي 3D) */
+    background: url('Neon Bubbles - Maria Zaitseva_upscayl_2x_digital-art-4x.png') center/cover no-repeat fixed;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* الحاوية الرئيسية */
+.main-container {
+    /* جعلنا الخلفية هنا شفافة لكي تظهر الصورة من الخلف */
+    background: transparent; 
+    width: 100%;
+    max-width: 1200px;
+    height: 750px;
+    border-radius: 40px;
+    display: flex;
+    /* مهم جداً: لقص الأطراف البيضاء لتناسب الدوران */
+    overflow: hidden; 
+    /* ظل خفيف ليعطي إيحاء أن المربع الأبيض عائم */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+/* --- تنسيق الجزء الأيسر --- */
+.left-section {
+    /* اللون الأبيض فقط للجزء الأيسر */
+    background: #ffffff; 
+    width: 45%; /* أو 40% حسب الرغبة */
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+/* باقي تنسيقات النصوص والأزرار في اليسار (كما هي) */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.logo { font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+.logo-icon { background: #000; color: #fff; width: 25px; height: 25px; display: flex; align-items: center; justify-content: center; border-radius: 5px; }
+nav a { text-decoration: none; color: #333; margin-right: 20px; font-size: 0.9rem; }
+.tags span { border: 1px solid #ddd; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; margin-right: 5px; color: #666; }
+h1 { font-size: 3.5rem; line-height: 1.1; margin: 30px 0; font-weight: 500; }
+.description { color: #666; font-size: 0.95rem; line-height: 1.6; margin-bottom: 30px; max-width: 90%; }
+.action-area { display: flex; gap: 0; margin-bottom: 40px; }
+.action-area input { padding: 15px 20px; border: 1px solid #ddd; border-radius: 12px; width: 100%; margin-bottom: 10px; background: #f9f9f9; }
+.action-area .btn-black { background: #000; color: #fff; border: none; padding: 15px; border-radius: 12px; width: 100%; cursor: pointer; font-weight: 600; }
+.footer-info { display: flex; gap: 20px; }
+.info-item p { font-size: 0.7rem; color: #666; margin-top: 5px; }
+
+
+/* --- تنسيق الجزء الأيمن --- */
+.right-section {
+    width: 55%;
+    position: relative;
+    /* أزلنا الخلفية من هنا لأنها موجودة في الـ body */
+    background: transparent; 
+    padding: 40px;
+}
+
+/* أزرار التحكم والبطاقات الزجاجية (كما هي) */
+.top-controls { position: absolute; top: 30px; right: 30px; display: flex; gap: 10px; z-index: 10; }
+.icon-btn, .pill-btn { background: #fff; border: none; padding: 10px 15px; border-radius: 30px; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
+
+/* Glassmorphism Classes */
+.glass-card {
+    /* تعديل بسيط لزيادة تباين الزجاج مع الخلفية المتحركة */
+    background: rgba(255, 255, 255, 0.25); 
+    backdrop-filter: blur(20px); /* زيادة التغبيش قليلاً */
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px; /* تنعيم الحواف أكثر */
+    padding: 15px;
+    position: absolute;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    color: #222;
+}
+
+/* أماكن الكروت */
+.card-qr { top: 100px; right: 50px; width: 200px; font-size: 0.8rem; }
+.card-profile { top: 50%; right: 80px; display: flex; align-items: center; gap: 10px; padding: 10px 20px; }
+.card-software { bottom: 50px; right: 50px; width: 350px; display: flex; gap: 15px; }
+.soft-item { background: rgba(255,255,255,0.6); padding: 10px; border-radius: 12px; flex: 1; }
+.soft-item strong { display: block; margin-bottom: 5px; }
+.soft-item p { font-size: 0.7rem; color: #555; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; }
